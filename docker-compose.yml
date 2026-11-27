@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    container_name: free-tier-app
+    ports:
+      - "127.0.0.1:5000:5000"
+    restart: unless-stopped
