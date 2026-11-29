@@ -3,7 +3,15 @@
 > A secure, automated and monitored cloud environment for hosting and testing
 > applications, built entirely on Oracle Cloud's **Always Free** tier. Total cost: **$0**.
 
-Built as an internship project. Live demo: https://aditi-free-tier.duckdns.org *(add only if you keep it running)*
+**Live demo:** [aditi-free-tier.duckdns.org](https://aditi-free-tier.duckdns.org) (the app) | 
+               [aditi-grafana.duckdns.org](https://aditi-grafana.duckdns.org) (monitoring login)
+
+![Cost](https://img.shields.io/badge/monthly%20cost-%240-brightgreen)
+![Cloud](https://img.shields.io/badge/cloud-Oracle%20Cloud%20Always%20Free-red)
+![IaC](https://img.shields.io/badge/IaC-Terraform-7B42BC)
+![Containers](https://img.shields.io/badge/containers-Docker-2496ED)
+![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF)
+![Monitoring](https://img.shields.io/badge/monitoring-Prometheus%20%2B%20Grafana-E6522C)
 
 ## ⚡ At a glance
 
@@ -94,27 +102,29 @@ and Grafana draws it.
 | 1 GB RAM too tight | Monitoring stack is memory hungry | Added swap and container memory limits |
 
 ## ⚠️ Limitations
-Free-tier capacity can run out, idle instances can be reclaimed, there is no
-customer support, and a 1 GB VM suits development and testing, not production.
-Mitigation: everything is scripted, versioned in Git and backed up, so it can be
-rebuilt quickly.
 
-## 🌍 Why this matters
-- **Cuts the cost barrier:** small teams, startups and students can run a real
-  dev/test environment without a cloud bill.
-- **A reusable blueprint:** the repo is a worked example of network, containers,
-  HTTPS, CI/CD, monitoring and Infrastructure as Code on a free tier.
-- **Shows secure defaults:** key-only access, private services and automatic patching
-  are included from day one, not added later.
-- **Teaches by doing:** every step is documented with evidence, so others can follow it.
+- Built for **development, testing and demos**, not for production workloads that need guaranteed uptime.
+- Free-tier capacity can run out, idle instances may be reclaimed, and there is no customer support.
+- A 1 GB VM limits how many services can run at once.
+- Terraform currently rebuilds the network and VM; application setup after that still uses the steps below.
 
-## 🚀 Future work
+## Run it yourself
+ 
+1. Create an Oracle Cloud Always Free account and note your home region.
+2. Create the VCN, security list (22, 80, 443) and an Ubuntu 22.04 VM, or use the Terraform code in `terraform/`.
+3. SSH in, add swap, install Docker and Nginx, and open ports 80 and 443 in the server firewall.
+4. Clone this repo and run `docker compose up -d --build`.
+5. Point a free DuckDNS domain at the VM, then run Certbot for HTTPS.
+6. Add `SSH_PRIVATE_KEY`, `SERVER_HOST` and `SERVER_USER` as GitHub Actions secrets to enable auto-deploy.
+7. In `monitoring/`, create a `.env` file with `GRAFANA_PASSWORD` and `GRAFANA_DOMAIN`, then run `docker compose up -d`.
+
+## Future work
 
 - Alerting from Grafana to email or Slack
 - Automated scheduled backups
 - Automated tests in the CI pipeline before each deploy
 - Terraform-driven server setup so a full rebuild needs no manual steps
-
+  
 ## 📁 Repo layout
 ```
 ├── app.py, Dockerfile, docker-compose.yml   # the app
