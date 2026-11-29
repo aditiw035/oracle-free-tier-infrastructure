@@ -9,7 +9,8 @@ cloud environment on Oracle Cloud's Always Free tier at $0 cost.
 
 ## What was built
 - VCN with public subnet, internet gateway, route table, security list (ports 22, 80, 443 only)
-- Ubuntu 22.04 VM (VM.Standard.E2.1.Micro, Always Free) with SSH key login only
+- Ubuntu 22.04 VM (VM.Standard.E2.1.M<img width="959" height="449" alt="vcn" src="https://github.com/user-attachments/assets/9cf25f90-38bb-4147-8bba-d9ba8011215a" />
+icro, Always Free) with SSH key login only
 - Flask app containerised with Docker and Docker Compose
 - Nginx reverse proxy with free HTTPS (Let's Encrypt, auto-renewal)
 - CI/CD: GitHub Actions deploys to the server on every push to main
@@ -23,7 +24,8 @@ OCI, Ubuntu, Docker, Nginx, Certbot, GitHub Actions, Prometheus, Grafana, Terraf
 ## Proof
 | Area | Screenshot |
 |---|---|
-| Network | docs/screenshots/vcn.png |
+| Network | ![Uploading vcn.png…]()
+ |
 | HTTPS | docs/screenshots/https.png |
 | CI/CD run | docs/screenshots/actions.png |
 | Monitoring | docs/screenshots/grafana.png |
