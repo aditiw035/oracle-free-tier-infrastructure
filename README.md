@@ -76,7 +76,8 @@ and Grafana draws it.
 
 | Area | Evidence |
 |---|---|
-| Network | ![VCN](docs/screenshots/vcn.png) |
+| Network | <img width="1918" height="898" alt="vcn" src="https://github.com/user-attachments/assets/4f4ce32f-0b4c-480f-a319-5562988538ce" />
+ |
 | HTTPS | ![HTTPS](docs/screenshots/site-https.png) |
 | CI/CD | ![Actions](docs/screenshots/actions-green.png) |
 | Monitoring | ![Grafana](docs/screenshots/grafana-dashboard.png) |
