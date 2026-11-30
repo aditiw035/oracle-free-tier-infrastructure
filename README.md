@@ -76,14 +76,13 @@ and Grafana draws it.
 
 | Area | Evidence |
 |---|---|
-| Network | <img width="1918" height="898" alt="vcn" src="https://github.com/user-attachments/assets/4f4ce32f-0b4c-480f-a319-5562988538ce" />
- |
-| HTTPS | ![HTTPS](docs/screenshots/site-https.png) |
-| CI/CD | ![Actions](docs/screenshots/actions-green.png) |
-| Monitoring | ![Grafana](docs/screenshots/grafana-dashboard.png) |
-| Terraform | ![Apply](docs/screenshots/terraform-apply.png) |
-| Security | ![Checks](docs/screenshots/security-checks.png) |
-| $0 cost | ![Billing](docs/screenshots/billing-zero.png) |
+| Network | <img width="1918" height="898" alt="vcn" src="https://github.com/user-attachments/assets/4f4ce32f-0b4c-480f-a319-5562988538ce" /> |
+| HTTPS | <img width="959" height="511" alt="Screenshot 2026-11-30 153245" src="https://github.com/user-attachments/assets/400c734f-d730-4c5c-b647-c3b29916794a" /> |
+| CI/CD | <img width="959" height="509" alt="actions-green" src="https://github.com/user-attachments/assets/d4fabaa0-0b1a-4b60-964d-d0f17af4166d" /> |
+| Monitoring | <img width="959" height="509" alt="grafana-dashboard" src="https://github.com/user-attachments/assets/b4d0a8b0-fbef-4254-b3bb-ccf09f788763" /> |
+| Terraform | <img width="959" height="449" alt="terraform-apply" src="https://github.com/user-attachments/assets/96a0bd40-55e6-4cbb-98b3-b78ff6a08be1" /> |
+| Security | <img width="791" height="199" alt="security-checks" src="https://github.com/user-attachments/assets/9d3a884d-ac58-45e2-bda3-defcf9cc74d3" /> |
+| $0 cost | <img width="2481" height="3508" alt="billing-zero" src="https://github.com/user-attachments/assets/8876c1fd-bf26-45ee-a9c8-f3ae20d788e0" /> |
 
 ## 🔒 Security highlights
 - Password login disabled, SSH keys only
