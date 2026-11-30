@@ -82,7 +82,7 @@ and Grafana draws it.
 | Monitoring | <img width="959" height="509" alt="grafana-dashboard" src="https://github.com/user-attachments/assets/b4d0a8b0-fbef-4254-b3bb-ccf09f788763" /> |
 | Terraform | <img width="959" height="449" alt="terraform-apply" src="https://github.com/user-attachments/assets/96a0bd40-55e6-4cbb-98b3-b78ff6a08be1" /> |
 | Security | <img width="791" height="199" alt="security-checks" src="https://github.com/user-attachments/assets/9d3a884d-ac58-45e2-bda3-defcf9cc74d3" /> |
-| $0 cost | <img width="2481" height="2410" alt="billing-zero" src="https://github.com/user-attachments/assets/976f3090-7075-44d0-8148-a8c4379fad2c"  |
+| $0 cost | <img width="2481" height="2410" alt="billing-zero" src="https://github.com/user-attachments/assets/976f3090-7075-44d0-8148-a8c4379fad2c" /> |
 
 ## 🔒 Security highlights
 - Password login disabled, SSH keys only
