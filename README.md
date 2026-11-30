@@ -17,7 +17,7 @@
 
 | | |
 |---|---|
-| **Cost** | $0 (billing proof in `docs/screenshots/`) |
+| **Cost** | $0 (billing proof in proof section below) |
 | **Deploy time** | Push to GitHub, live in under a minute |
 | **Rebuild time** | Network and VM recreated with one Terraform command |
 | **Security** | Key-only SSH, fail2ban, HTTPS, private internal ports |
