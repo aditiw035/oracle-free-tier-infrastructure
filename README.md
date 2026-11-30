@@ -3,8 +3,10 @@
 > A secure, automated and monitored cloud environment for hosting and testing
 > applications, built entirely on Oracle Cloud's **Always Free** tier. Total cost: **$0**.
 
-**Live demo:** [aditi-free-tier.duckdns.org](https://aditi-free-tier.duckdns.org) (the app) | 
+**Live demo:** [aditi-free-tier.duckdns.org](https://aditi-free-tier.duckdns.org) (interactive dashboard) | 
                [aditi-grafana.duckdns.org](https://aditi-grafana.duckdns.org) (monitoring login)
+
+The demo is an interactive dashboard: live server stats read from the real VM, a clickable architecture map, and a deploy pipeline simulator.
 
 ![Cost](https://img.shields.io/badge/monthly%20cost-%240-brightgreen)
 ![Cloud](https://img.shields.io/badge/cloud-Oracle%20Cloud%20Always%20Free-red)
@@ -17,8 +19,8 @@
 
 | | |
 |---|---|
-| **Cost** | $0 (billing proof in proof section below) |
-| **Deploy time** | Push to GitHub, live in under a minute |
+| **Cost** | $0 (billing proof in the proof section below) |
+| **Deploy time** | Push to GitHub, live in about a minute |
 | **Rebuild time** | Network and VM recreated with one Terraform command |
 | **Security** | Key-only SSH, fail2ban, HTTPS, private internal ports |
 | **Visibility** | Live CPU, memory and disk dashboard |
@@ -26,9 +28,9 @@
 ## 🧭 The problem
 
 Anyone who wants to build, host or test software needs a server. Cloud servers solve that, but they bill every month, even when you are only learning, prototyping or running a small test.
- 
+
 That creates three real problems:
- 
+
 1. **Cost blocks learning and experimentation.** Students, early-stage founders and small teams often can't justify a recurring bill for something that may only be a prototype.
 2. **"Free" usually means "bare".** A free virtual machine on its own is just an empty box. Turning it into something you can trust takes networking, HTTPS, security hardening, deployment automation and monitoring. Most free-tier tutorials stop at "create a VM".
 3. **Free tiers have traps.** Capacity runs out, idle servers get reclaimed, accounts can be flagged, and there is no support line. Setups built by hand are hard to recover when something breaks.
@@ -64,7 +66,7 @@ and Grafana draws it.
 |---|---|---|
 | Network | OCI VCN, subnet, internet gateway, security list | Private network, only ports 22, 80, 443 open |
 | Server | Ubuntu 22.04, VM.Standard.E2.1.Micro | Free VM, key-only login, 2 GB swap |
-| App | Flask, Docker, Docker Compose | Containerised demo app |
+| App | Flask, Docker, Docker Compose | Interactive dashboard with live server stats |
 | Web | Nginx, Let's Encrypt, DuckDNS | HTTPS with auto-renewing certificate |
 | CI/CD | GitHub Actions | Auto-deploy on every push to `main` |
 | Monitoring | Prometheus, Node Exporter, Grafana | Live server health dashboard |
@@ -86,10 +88,20 @@ and Grafana draws it.
 
 ## 🔒 Security highlights
 - Password login disabled, SSH keys only
-- fail2ban blocked **[3] IPs after [206] failed login attempts** within the first day, showing how fast public servers get scanned
+- fail2ban recorded **876 failed login attempts and banned 34 IPs** within the first few days, showing how fast a public server gets scanned
 - App and Grafana listen on `127.0.0.1` only and are reachable only through Nginx
 - Dedicated deploy key for CI/CD, stored as a GitHub secret and never in the repo
 - Automatic security updates enabled
+
+## Real-world value
+ 
+This project is a **reusable blueprint**, not a one-off demo.
+ 
+- **Students and learners** get a free, realistic environment to practise cloud, DevOps and security skills on without a credit card bill.
+- **Startups and solo founders** can run dev, staging and demo environments at no cost while they validate an idea, with the same practices (HTTPS, CI/CD, monitoring) used in real companies.
+- **Small teams** get a shared test server that deploys automatically, so testing doesn't depend on someone manually copying files.
+- **Cost-conscious engineering (FinOps):** it shows how to design inside a hard spending limit and add budget alerts, a habit that carries over to paid cloud accounts.
+- **Disaster-ready by design:** because free tiers have no support, everything is scripted, versioned and backed up, so the whole environment can be rebuilt quickly.
 
 ## ⚠️ Limitations
 
@@ -98,8 +110,8 @@ and Grafana draws it.
 - A 1 GB VM limits how many services can run at once.
 - Terraform currently rebuilds the network and VM; application setup after that still uses the steps below.
 
-## Run it yourself
- 
+## 🛠️ Run it yourself
+
 1. Create an Oracle Cloud Always Free account and note your home region.
 2. Create the VCN, security list (22, 80, 443) and an Ubuntu 22.04 VM, or use the Terraform code in `terraform/`.
 3. SSH in, add swap, install Docker and Nginx, and open ports 80 and 443 in the server firewall.
@@ -108,20 +120,17 @@ and Grafana draws it.
 6. Add `SSH_PRIVATE_KEY`, `SERVER_HOST` and `SERVER_USER` as GitHub Actions secrets to enable auto-deploy.
 7. In `monitoring/`, create a `.env` file with `GRAFANA_PASSWORD` and `GRAFANA_DOMAIN`, then run `docker compose up -d`.
 
-## Future work
-
-- Alerting from Grafana to email or Slack
-- Automated scheduled backups
-- Automated tests in the CI pipeline before each deploy
-- Terraform-driven server setup so a full rebuild needs no manual steps
-  
-## 📁 Repo layout
-```
-├── app.py, Dockerfile, docker-compose.yml   # the app
-├── monitoring/                              # Prometheus + Grafana
-├── terraform/                               # network and VM as code
-├── .github/workflows/deploy.yml             # CI/CD pipeline
-└── docs/screenshots/                        # proof
-```
+├── app.py                      # Flask app
+├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml          # app container
+├── .github/workflows/deploy.yml  # CI/CD pipeline
+├── monitoring/
+│   ├── docker-compose.yml      # Prometheus, Node Exporter, Grafana
+│   └── prometheus.yml
+├── terraform/
+│   ├── main.tf                 # VCN, subnet, gateway, firewall, VM
+│   └── outputs.tf
+└── docs/screenshots/           # proof images
 
 **Built by Aditi** | B.Tech Computer Science Engineering (Cloud Computing) | [GitHub: aditiw035](https://github.com/aditiw035)
