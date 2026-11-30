@@ -84,14 +84,19 @@ ul{margin:0;padding-left:18px;line-height:1.9}
     <div class="pipe" id="pipe"></div>
     <div class="track"><div class="packet" id="packet">📦</div></div>
     <div class="bar"><div id="fill"></div></div>
-    <div class="row">
-      <input id="msg" value="Update dashboard text" maxlength="40">
+        <div class="row">
+      <select id="msg">
+        <option>Keep the cloud bill at $0.00</option>
+        <option>Add swap because 1 GB is not enough</option>
+        <option>Ban another bot with fail2ban</option>
+        <option>Teach Nginx a new trick</option>
+        <option>Make the Grafana graphs prettier</option>
+        <option>Renew the HTTPS certificate</option>
+        <option>Rebuild everything with Terraform</option>
+        <option>Fix the typo that took 3 hours</option>
+      </select>
       <button id="go" onclick="deploy()">🚀 Push to deploy</button>
-      <label class="mut"><input type="checkbox" id="fail"> Simulate a failure</label>
     </div>
-    <pre id="log" class="log">Waiting for a push...</pre>
-    <p class="mut">A visual simulation of the real pipeline. The server stats above are live.</p>
-  </div>
 
   <h2>Security</h2>
   <div class="card">
@@ -162,7 +167,6 @@ function boom() {
 
 async function deploy() {
   go.disabled = true;
-  const failAt = document.getElementById("fail").checked ? 4 : -1;
   const els = [...pipe.children];
   els.forEach(e => e.className = "stage");
   logEl.textContent = "";
@@ -170,7 +174,7 @@ async function deploy() {
   fill.style.background = "";
   packet.textContent = "📦";
   place(0);
-  const msg = document.getElementById("msg").value.trim() || "update";
+  const msg = document.getElementById("msg").value;
 
   for (let i = 0; i < stages.length; i++) {
     els[i].classList.add("active");
@@ -178,20 +182,10 @@ async function deploy() {
     fill.style.width = ((i + 1) / stages.length * 100) + "%";
     let lines = stages[i].log;
     if (i === 0) lines = ['git commit -m "' + msg + '"', ...lines];
-    if (i === failAt) lines = [lines[0]];
     for (const l of lines) {
       logEl.textContent += "$ " + l + "\n";
       logEl.scrollTop = logEl.scrollHeight;
       await sleep(450);
-    }
-    if (i === failAt) {
-      els[i].classList.remove("active");
-      els[i].classList.add("bad");
-      packet.textContent = "💥";
-      fill.style.background = "#ff5b6e";
-      logEl.textContent += "ERROR: build failed\nDeploy stopped. The old container keeps serving traffic, so the site stays up.\n";
-      go.disabled = false;
-      return;
     }
     els[i].classList.remove("active");
     els[i].classList.add("done");
