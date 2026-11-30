@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-Cost Cloud Platform</title>
+<style>
+:root{--bg:#0b1020;--card:#141b34;--line:#26305a;--txt:#e8ecff;--mut:#8f9acb;--acc:#5b8cff;--ok:#3ddc97}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+.wrap{max-width:1000px;margin:auto;padding:24px 16px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+h1{margin:0;font-size:1.6rem}
+h2{font-size:1.05rem;margin:32px 0 12px}
+.sub,.mut{color:var(--mut)}
+.badge{background:#10291f;color:var(--ok);border:1px solid var(--ok);padding:6px 14px;border-radius:99px;font-weight:600}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.gauge{text-align:center}
+.ring{width:110px;height:110px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--p,0)*1%),#222b52 0)}
+.ring span{background:var(--card);width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:1.2rem}
+.arch,.steps{display:flex;flex-wrap:wrap;gap:10px}
+.node{cursor:pointer;background:#1a2347;border:1px solid var(--line);padding:10px 14px;border-radius:10px}
+.node:hover,.node.on{border-color:var(--acc);background:#223063}
+#info{margin-top:12px;min-height:48px}
+.step{padding:8px 12px;border-radius:8px;border:1px solid var(--line);color:var(--mut);transition:.3s}
+.step.done{border-color:var(--ok);color:var(--ok)}
+button{background:var(--acc);color:#fff;border:0;padding:10px 18px;border-radius:8px;font-weight:600;cursor:pointer;margin-top:10px}
+ul{margin:0;padding-left:18px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>☁️ Zero-Cost Cloud Platform</h1>
+      <p class="sub">Running live on Oracle Cloud Always Free</p>
+    </div>
+    <div class="badge">$0.00 / month</div>
+  </header>
+
+  <h2>Live server health</h2>
+  <div class="grid">
+    <div class="card gauge"><div class="ring" id="r-cpu"><span id="v-cpu">-</span></div><div class="mut">CPU</div></div>
+    <div class="card gauge"><div class="ring" id="r-mem"><span id="v-mem">-</span></div><div class="mut" id="t-mem">Memory</div></div>
+    <div class="card gauge"><div class="ring" id="r-disk"><span id="v-disk">-</span></div><div class="mut">Disk</div></div>
+    <div class="card gauge"><div class="ring" style="--p:100"><span id="v-up">-</span></div><div class="mut">Uptime (hours)</div></div>
+  </div>
+  <p class="mut">Refreshes every 5 seconds from the real VM. <span id="stamp"></span></p>
+
+  <h2>Architecture (click a component)</h2>
+  <div class="card">
+    <div class="arch" id="arch"></div>
+    <div id="info" class="mut">Pick a component to see what it does.</div>
+  </div>
+
+  <h2>Deploy pipeline replay</h2>
+  <div class="card">
+    <div class="steps" id="steps"></div>
+    <button onclick="replay()">▶ Replay a deploy</button>
+    <p class="mut">A visual replay of what happens on every push to GitHub.</p>
+  </div>
+
+  <h2>Security</h2>
+  <div class="card">
+    <ul>
+      <li>SSH key login only, passwords disabled</li>
+      <li>fail2ban bans repeated attackers</li>
+      <li>Only ports 22, 80 and 443 are open</li>
+      <li>App and dashboards are private behind Nginx with HTTPS</li>
+      <li>Automatic security updates</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const parts = {
+  "VCN": "A private network in Oracle Cloud. Everything lives inside it.",
+  "Security list": "The firewall. Only ports 22, 80 and 443 are allowed in.",
+  "Ubuntu VM": "The free server. 1 GB RAM plus 2 GB swap.",
+  "Nginx + HTTPS": "The front door. Adds HTTPS and passes traffic to the right app.",
+  "Docker app": "This page runs inside a Docker container.",
+  "GitHub Actions": "Auto-deploys the server on every push to main.",
+  "Prometheus + Grafana": "Collects server metrics and draws live dashboards.",
+  "Terraform": "Describes the network and VM as code so they can be rebuilt."
+};
+const arch = document.getElementById("arch"), info = document.getElementById("info");
+Object.keys(parts).forEach(k => {
+  const d = document.createElement("div");
+  d.className = "node"; d.textContent = k;
+  d.onclick = () => {
+    document.querySelectorAll(".node").forEach(n => n.classList.remove("on"));
+    d.classList.add("on"); info.textContent = k + ": " + parts[k];
+  };
+  arch.appendChild(d);
+});
+
+const stepNames = ["git push", "GitHub Actions starts", "SSH to server", "git pull", "docker compose up", "Live ✅"];
+const stepsEl = document.getElementById("steps");
+stepNames.forEach(n => { const d = document.createElement("div"); d.className = "step"; d.textContent = n; stepsEl.appendChild(d); });
+function replay() {
+  const els = [...stepsEl.children];
+  els.forEach(e => e.classList.remove("done"));
+  els.forEach((e, i) => setTimeout(() => e.classList.add("done"), 600 * (i + 1)));
+}
+
+function setRing(id, val) {
+  document.getElementById("r-" + id).style.setProperty("--p", val);
+  document.getElementById("v-" + id).textContent = Math.round(val) + "%";
+}
+async function load() {
+  try {
+    const s = await (await fetch("/api/stats")).json();
+    setRing("cpu", s.cpu); setRing("mem", s.mem); setRing("disk", s.disk);
+    document.getElementById("v-up").textContent = s.uptime;
+    document.getElementById("t-mem").textContent = "Memory (" + s.mem_used + " / " + s.mem_total + " MB)";
+    document.getElementById("stamp").textContent = "Last update: " + new Date().toLocaleTimeString();
+  } catch (e) { document.getElementById("stamp").textContent = "Waiting for server..."; }
+}
+load(); setInterval(load, 5000);
+</script>
+</body>
+</html>
