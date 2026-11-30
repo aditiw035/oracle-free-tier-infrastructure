@@ -75,14 +75,14 @@ ul{margin:0;padding-left:18px;line-height:1.9}
 
 <script>
 const parts = {
-  "VCN": "A private network in Oracle Cloud. Everything lives inside it.",
-  "Security list": "The firewall. Only ports 22, 80 and 443 are allowed in.",
-  "Ubuntu VM": "The free server. 1 GB RAM plus 2 GB swap.",
-  "Nginx + HTTPS": "The front door. Adds HTTPS and passes traffic to the right app.",
-  "Docker app": "This page runs inside a Docker container.",
-  "GitHub Actions": "Auto-deploys the server on every push to main.",
-  "Prometheus + Grafana": "Collects server metrics and draws live dashboards.",
-  "Terraform": "Describes the network and VM as code so they can be rebuilt."
+  "VCN": "Isolates the project inside a private Oracle Cloud network and controls all internal traffic.",
+  "Security list": "Acts as a firewall, blocking everything except SSH (22), HTTP (80), and HTTPS (443) to shrink the attack surface.",
+  "Ubuntu VM": "Runs the entire stack on Oracle's Always Free tier (1 GB RAM + 2 GB swap) to keep hosting costs at $0.",
+  "Nginx + HTTPS": "Encrypts traffic with Let's Encrypt, hides internal services, and routes requests to both the app and Grafana.",
+  "Docker app": "Packages the Flask app with its dependencies for consistent, conflict-free deployments and easy rollbacks.",
+  "GitHub Actions": "Automates deployments via SSH on every push, cutting updates to under a minute without manual steps.",
+  "Prometheus + Grafana": "Tracks CPU, memory, and disk usage over time to spot bottlenecks early and verify active server load.",
+  "Terraform": "Defines the network and VM as version-controlled code so the entire environment can be rebuilt in minutes."
 };
 const arch = document.getElementById("arch"), info = document.getElementById("info");
 Object.keys(parts).forEach(k => {
