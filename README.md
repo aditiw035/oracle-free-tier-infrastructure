@@ -91,16 +91,6 @@ and Grafana draws it.
 - Dedicated deploy key for CI/CD, stored as a GitHub secret and never in the repo
 - Automatic security updates enabled
 
-## 🧗 Challenges and what I learned
-
-| Problem | Cause | Fix |
-|---|---|---|
-| VM creation failed with a limit error | Free-tier quota for the VM shape | Checked Compute → Instances, terminated an old unused instance that was still counting toward the free Micro limit, then recreated the VM |
-| SSH connection timed out | Internet gateway and route rule were missing | Added the gateway and a `0.0.0.0/0` route |
-| CI/CD run failed | `SERVER_HOST` secret held the wrong text | Re-saved it with the IP only |
-| Terraform apply failed | Free-tier VCN quota reached | Freed an unused VCN and re-ran |
-| 1 GB RAM too tight | Monitoring stack is memory hungry | Added swap and container memory limits |
-
 ## ⚠️ Limitations
 
 - Built for **development, testing and demos**, not for production workloads that need guaranteed uptime.
