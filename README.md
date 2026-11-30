@@ -120,6 +120,7 @@ This project is a **reusable blueprint**, not a one-off demo.
 6. Add `SSH_PRIVATE_KEY`, `SERVER_HOST` and `SERVER_USER` as GitHub Actions secrets to enable auto-deploy.
 7. In `monitoring/`, create a `.env` file with `GRAFANA_PASSWORD` and `GRAFANA_DOMAIN`, then run `docker compose up -d`.
 
+```
 ├── app.py                      # Flask app
 ├── requirements.txt
 ├── Dockerfile
@@ -129,8 +130,9 @@ This project is a **reusable blueprint**, not a one-off demo.
 │   ├── docker-compose.yml      # Prometheus, Node Exporter, Grafana
 │   └── prometheus.yml
 ├── terraform/
-│   ├── main.tf                 # VCN, subnet, gateway, firewall, VM
-│   └── outputs.tf
-└── docs/screenshots/           # proof images
+    ├── main.tf                 # VCN, subnet, gateway, firewall, VM
+    └── outputs.tf
+
+```
 
 **Built by Aditi** | B.Tech Computer Science Engineering (Cloud Computing) | [GitHub: aditiw035](https://github.com/aditiw035)
