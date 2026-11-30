@@ -1,10 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="ut-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zero-Cost Cloud Platform</title>
+
 <style>
+#pcard{position:relative;overflow:hidden}
+.pipe{display:flex}
+.stage{flex:1;text-align:center;opacity:.55;transition:.3s}
+.stage .ico{width:54px;height:54px;margin:0 auto 6px;border-radius:14px;background:#1a2347;border:1px solid var(--line);display:grid;place-items:center;font-size:1.5rem}
+.stage .nm{font-size:.8rem;color:var(--mut)}
+.stage.active{opacity:1}
+.stage.active .ico{border-color:var(--acc);animation:pulse .8s infinite}
+.stage.done{opacity:1}
+.stage.done .ico{border-color:var(--ok);background:#10291f}
+.stage.bad{opacity:1}
+.stage.bad .ico{border-color:#ff5b6e;background:#33141b}
+.track{position:relative;height:34px;margin:6px 0;border-bottom:2px dashed var(--line)}
+.packet{position:absolute;bottom:-14px;left:8%;transform:translateX(-50%);font-size:1.6rem;transition:left .6s ease}
+.bar{height:6px;background:#222b52;border-radius:9px;margin:22px 0 14px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--ok);transition:width .6s}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#msg{flex:1;min-width:160px;background:#0e1430;border:1px solid var(--line);color:var(--txt);padding:10px;border-radius:8px}
+.row button{margin-top:0}
+button:disabled{opacity:.5;cursor:not-allowed}
+.log{background:#070b18;border:1px solid var(--line);border-radius:10px;padding:12px;margin:14px 0 0;min-height:110px;max-height:190px;overflow:auto;color:var(--ok);font-size:.85rem;white-space:pre-wrap}
+.conf{position:absolute;top:-20px;font-size:1.4rem;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(420px) rotate(360deg);opacity:0}}
+@keyframes pulse{50%{transform:scale(1.1)}}
+  
 :root{--bg:#0b1020;--card:#141b34;--line:#26305a;--txt:#e8ecff;--mut:#8f9acb;--acc:#5b8cff;--ok:#3ddc97}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--txt)}
@@ -54,11 +79,18 @@ ul{margin:0;padding-left:18px;line-height:1.9}
     <div id="info" class="mut">Pick a component to see what it does.</div>
   </div>
 
-  <h2>Deploy pipeline replay</h2>
-  <div class="card">
-    <div class="steps" id="steps"></div>
-    <button onclick="replay()">▶ Replay a deploy</button>
-    <p class="mut">A visual replay of what happens on every push to GitHub.</p>
+    <h2>Deploy pipeline simulator</h2>
+  <div class="card" id="pcard">
+    <div class="pipe" id="pipe"></div>
+    <div class="track"><div class="packet" id="packet">📦</div></div>
+    <div class="bar"><div id="fill"></div></div>
+    <div class="row">
+      <input id="msg" value="Update dashboard text" maxlength="40">
+      <button id="go" onclick="deploy()">🚀 Push to deploy</button>
+      <label class="mut"><input type="checkbox" id="fail"> Simulate a failure</label>
+    </div>
+    <pre id="log" class="log">Waiting for a push...</pre>
+    <p class="mut">A visual simulation of the real pipeline. The server stats above are live.</p>
   </div>
 
   <h2>Security</h2>
@@ -95,13 +127,80 @@ Object.keys(parts).forEach(k => {
   arch.appendChild(d);
 });
 
-const stepNames = ["git push", "GitHub Actions starts", "SSH to server", "git pull", "docker compose up", "Live ✅"];
-const stepsEl = document.getElementById("steps");
-stepNames.forEach(n => { const d = document.createElement("div"); d.className = "step"; d.textContent = n; stepsEl.appendChild(d); });
-function replay() {
-  const els = [...stepsEl.children];
-  els.forEach(e => e.classList.remove("done"));
-  els.forEach((e, i) => setTimeout(() => e.classList.add("done"), 600 * (i + 1)));
+const stages = [
+  {icon:"💻", name:"Push", log:["git push origin main"]},
+  {icon:"🐙", name:"GitHub", log:["Commit received","Workflow 'Deploy to Oracle Cloud' triggered"]},
+  {icon:"⚙️", name:"Runner", log:["Starting runner ubuntu-latest","Loading SSH key from secrets"]},
+  {icon:"☁️", name:"Server", log:["ssh ubuntu@server","git pull origin main"]},
+  {icon:"🐳", name:"Docker", log:["docker compose up -d --build","Container recreated"]},
+  {icon:"🌍", name:"Live", log:["Health check OK","Site updated"]}
+];
+const pipe = document.getElementById("pipe"), packet = document.getElementById("packet");
+const fill = document.getElementById("fill"), logEl = document.getElementById("log"), go = document.getElementById("go");
+stages.forEach(s => {
+  const d = document.createElement("div");
+  d.className = "stage";
+  d.innerHTML = '<div class="ico">' + s.icon + '</div><div class="nm">' + s.name + '</div>';
+  pipe.appendChild(d);
+});
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function place(i) { packet.style.left = ((i + 0.5) / stages.length * 100) + "%"; }
+place(0);
+
+function boom() {
+  const card = document.getElementById("pcard");
+  for (let k = 0; k < 26; k++) {
+    const s = document.createElement("span");
+    s.className = "conf";
+    s.textContent = ["🎉","✨","🚀","☁️"][k % 4];
+    s.style.left = (10 + Math.random() * 80) + "%";
+    s.style.animationDelay = (Math.random() * 0.4) + "s";
+    card.appendChild(s);
+    setTimeout(() => s.remove(), 2400);
+  }
+}
+
+async function deploy() {
+  go.disabled = true;
+  const failAt = document.getElementById("fail").checked ? 4 : -1;
+  const els = [...pipe.children];
+  els.forEach(e => e.className = "stage");
+  logEl.textContent = "";
+  fill.style.width = "0";
+  fill.style.background = "";
+  packet.textContent = "📦";
+  place(0);
+  const msg = document.getElementById("msg").value.trim() || "update";
+
+  for (let i = 0; i < stages.length; i++) {
+    els[i].classList.add("active");
+    place(i);
+    fill.style.width = ((i + 1) / stages.length * 100) + "%";
+    let lines = stages[i].log;
+    if (i === 0) lines = ['git commit -m "' + msg + '"', ...lines];
+    if (i === failAt) lines = [lines[0]];
+    for (const l of lines) {
+      logEl.textContent += "$ " + l + "\n";
+      logEl.scrollTop = logEl.scrollHeight;
+      await sleep(450);
+    }
+    if (i === failAt) {
+      els[i].classList.remove("active");
+      els[i].classList.add("bad");
+      packet.textContent = "💥";
+      fill.style.background = "#ff5b6e";
+      logEl.textContent += "ERROR: build failed\nDeploy stopped. The old container keeps serving traffic, so the site stays up.\n";
+      go.disabled = false;
+      return;
+    }
+    els[i].classList.remove("active");
+    els[i].classList.add("done");
+    await sleep(250);
+  }
+  packet.textContent = "🎉";
+  logEl.textContent += "Done. Deployed: " + msg + "\n";
+  boom();
+  go.disabled = false;
 }
 
 function setRing(id, val) {
