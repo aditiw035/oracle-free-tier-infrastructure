@@ -78,11 +78,11 @@ and Grafana draws it.
 
 | Area | Evidence |
 |---|---|
-| Network | <img width="1918" height="898" alt="vcn" src="https://github.com/user-attachments/assets/4f4ce32f-0b4c-480f-a319-5562988538ce" /> |
+| Network | <img width="1918" height="898" alt="vcn" src="https://github.com/user-attachments/assets/29f46f11-0a8a-4c3a-a3a6-c0db262b6e7d" /> |
 | HTTPS | <img width="959" height="511" alt="Screenshot 2026-11-30 153245" src="https://github.com/user-attachments/assets/400c734f-d730-4c5c-b647-c3b29916794a" /> |
 | CI/CD | <img width="959" height="509" alt="actions-green" src="https://github.com/user-attachments/assets/d4fabaa0-0b1a-4b60-964d-d0f17af4166d" /> |
 | Monitoring | <img width="959" height="509" alt="grafana-dashboard" src="https://github.com/user-attachments/assets/b4d0a8b0-fbef-4254-b3bb-ccf09f788763" /> |
-| Terraform | <img width="959" height="449" alt="terraform-apply" src="https://github.com/user-attachments/assets/96a0bd40-55e6-4cbb-98b3-b78ff6a08be1" /> |
+| Terraform | <img width="1918" height="898" alt="terraform-apply" src="https://github.com/user-attachments/assets/69666d6f-118c-4053-b57f-bf38dfc63d33" /> |
 | Security | <img width="791" height="199" alt="security-checks" src="https://github.com/user-attachments/assets/9d3a884d-ac58-45e2-bda3-defcf9cc74d3" /> |
 | $0 cost | <img width="2481" height="2410" alt="billing-zero" src="https://github.com/user-attachments/assets/976f3090-7075-44d0-8148-a8c4379fad2c" /> |
 
